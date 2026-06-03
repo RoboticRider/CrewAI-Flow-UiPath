@@ -1,0 +1,57 @@
+email_analyzer_task:
+  description: >
+    You are given an email in natural language:
+
+    {email_input}
+
+    Extract invoice details from the text.
+
+    The input may NOT be in structured format.
+
+    Identify and extract:
+    - Invoice Number
+    - Invoice Date
+    - Company Name
+    - Invoice Amount
+
+    Normalize:
+    - Convert amount to number (remove $)
+    - Convert date to YYYY-MM-DD format
+
+    Return STRICT JSON:
+
+    {
+      "invoice_no": "",
+      "invoice_date": "",
+      "company_name": "",
+      "invoice_amount": 0
+    }
+
+    Return ONLY JSON. No extra text.
+
+  expected_output: >
+    JSON with invoice details
+
+  agent: email_analyzer
+
+
+invoice_analyzer_task:
+  description: >
+    Decide whether to process invoice.
+
+    Rules:
+    - If amount > 500 → True
+    - Else → False
+
+    Return STRICT JSON:
+    {
+      "process_invoice": true/false,
+      "reason": ""
+    }
+
+  expected_output: >
+    JSON decision
+
+  agent: invoice_analyzer
+
+  context: [email_analyzer_task]

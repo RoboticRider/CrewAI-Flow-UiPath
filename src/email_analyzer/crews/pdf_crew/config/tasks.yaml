@@ -1,0 +1,18 @@
+pdf_generator_task:
+  description: >
+    1. Take the structured invoice data from previous task.
+
+    2. Use the available tool "PDF Generator Tool".
+
+    3. Pass invoice_no, invoice_date, company_name, invoice_amount.
+
+    4. Generate the PDF file in the given path.
+
+    5. Return the full file path.
+
+    6. Put the file path returned as an input to the MCP Server.
+
+  expected_output: >
+    The PDF generated in the project Output Folder, e.g - INV_001.pdf.
+
+  agent: pdf_generator
